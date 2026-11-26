@@ -16,7 +16,7 @@ producers:
   - Casa Luz Films (PE)
 coProducers:
   - Mar.Franco Producciones (CO)
-leadImage: /images/films/la-virgen-del-samiria.webp
+trailerUrl: https://player.vimeo.com/video/505505628?h=b23f82093c
 festivals:
   - Proyecto ganador del apoyo nacional de cine DAFO, categoría Desarrollo 2021
   - SAPCINE 2025 — X Salón de Productores y Proyectos Cinematográficos

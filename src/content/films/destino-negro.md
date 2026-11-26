@@ -6,6 +6,7 @@ year: 2016
 order: 6
 poster: /images/afiches/destino-negro.jpg
 banner: /images/banners/6%20destino%20negro%20sin%20titulos.jpg
+leadImage: /images/DESTINO%20NEGRO/DESTINO%20NEGRO%20Documentary.00_02_00_09.Imagen%20fija003.jpg
 featured: false
 synopsis: El rockumental narra la historia de la emblemática banda peruana de rockabilly y punkabilly Vaselina.
 director: Humberto Campodónico Smet
