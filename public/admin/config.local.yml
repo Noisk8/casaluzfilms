@@ -72,6 +72,14 @@ collections:
         name: producers
         widget: list
         required: false
+      - label: Casa productora
+        name: productionCompany
+        widget: string
+        required: false
+      - label: Reparto
+        name: cast
+        widget: list
+        required: false
       - label: Coproductores
         name: coProducers
         widget: list
@@ -79,6 +87,10 @@ collections:
       - label: Ventas
         name: sales
         widget: string
+        required: false
+      - label: Imagen de cabecera de la película
+        name: leadImage
+        widget: image
         required: false
       - label: URL de inserción del tráiler
         name: trailerUrl
@@ -131,7 +143,7 @@ collections:
               label: Párrafo
               name: paragraph
               widget: text
-      - label: Contact
+      - label: Contacto
         name: contact
         file: src/content/pages/contact.md
         fields:
@@ -151,6 +163,23 @@ collections:
             required: false
           - label: Teléfono
             name: phone
+            widget: string
+            required: false
+          - label: Año
+            name: year
+            widget: number
+            value_type: int
+            required: false
+          - label: Sitio web
+            name: websiteUrl
+            widget: string
+            required: false
+          - label: Imagen
+            name: image
+            widget: image
+            required: false
+          - label: Texto alternativo de la imagen
+            name: imageAlt
             widget: string
             required: false
       - label: Fundación

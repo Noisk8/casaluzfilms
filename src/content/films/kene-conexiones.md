@@ -1,5 +1,5 @@
 ---
-title: Kené Conexiones
+title: KENÉ CONEXIONES
 director: Rodolfo Arrascue
 format: Documental IDOC
 year: 2018
@@ -17,8 +17,14 @@ instagramUrl: https://www.instagram.com/kene_conexiones
 websiteUrl: https://www.keneconexiones.com/
 festivals:
   - Festival Internacional Al Este Expandido 2025
-  - Muestra Internacional Documental de Bogotá 2025
-  - Locarno Film Festival — Locarno Academy 2026
+  - Muestra Internacional Documental Bogotá 2025
+  - Locarno Film Festival - Locarno Academy 2026
+  - IDFA Festival de Cine de Amsterdam 2023
+  - Narrar el Futuro 2024
+  - Cusco Web Doc
+  - MAIX
+  - Virtuality Ventana Sur 2022
+  - Chile Conecta
 stills:
   - /images/KENE%20CONEXIONES/1.jpg
   - /images/KENE%20CONEXIONES/2.jpg

@@ -1,5 +1,5 @@
 ---
-title: "Ino Moxo: El Sueño del Brujo"
+title: "INO MOXO: EL SUEÑO DEL BRUJO"
 director: Rodolfo Arrascue
 format: Largometraje
 duration: 81

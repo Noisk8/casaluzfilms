@@ -4,14 +4,17 @@ import SiteLayout from '../components/SiteLayout.astro';
 
 const pages = await getCollection('pages');
 const contact = pages.find((page) => page.id === 'contact');
+const websiteUrl = contact?.data.websiteUrl;
 ---
 
-<SiteLayout title={contact?.data.title ?? 'Contact'}>
-  <section class="page-heading"><h1>{contact?.data.title ?? 'Contact'}</h1></section>
+<SiteLayout title={contact?.data.title ?? 'CONTACTO'}>
+  <section class="page-heading"><h1>{contact?.data.title ?? 'CONTACTO'}</h1></section>
   <section class="contact-content">
     {contact?.data.intro && <p class="about-lead">{contact.data.intro}</p>}
     <address>
       {contact?.data.address && <p>{contact.data.address}</p>}
+      {contact?.data.year && <p>{contact.data.year}</p>}
+      {websiteUrl && <p><a href={websiteUrl}>{new URL(websiteUrl).hostname}</a></p>}
       {contact?.data.email && <p><a href={`mailto:${contact.data.email}`}>{contact.data.email}</a></p>}
       {contact?.data.phone && <p><a href={`tel:${contact.data.phone}`}>{contact.data.phone}</a></p>}
     </address>
@@ -23,6 +26,7 @@ const contact = pages.find((page) => page.id === 'contact');
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" class="social-dot"/></svg>
       </a>
     </nav>
+    {contact?.data.image && <img class="contact-image" src={contact.data.image} alt={contact.data.imageAlt ?? ''} />}
     {!contact && <p class="empty-state">Los datos de contacto se publicarán pronto.</p>}
   </section>
 </SiteLayout>

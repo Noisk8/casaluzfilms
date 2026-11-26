@@ -36,7 +36,7 @@ const homeBanners = sortedFilms
           <button type="button" data-carousel="next" aria-label="Película siguiente">›</button>
         </div>
       )}
-      <a class="hero-scroll" href="#films" aria-label="Bajar a Films">
+      <a class="hero-scroll" href="#films" aria-label="Bajar a FILMS">
         <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 3v24M5 20l7 7 7-7" /></svg>
       </a>
     </section>
@@ -44,7 +44,7 @@ const homeBanners = sortedFilms
     <section class="hero-empty">
       <p class="eyebrow">Productora independiente</p>
       <h1>{home?.data.intro || 'Historias que encuentran su luz.'}</h1>
-      <a class="hero-scroll" href="#films" aria-label="Bajar a Films">
+      <a class="hero-scroll" href="#films" aria-label="Bajar a FILMS">
         <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 3v24M5 20l7 7 7-7" /></svg>
       </a>
     </section>
@@ -52,7 +52,7 @@ const homeBanners = sortedFilms
 
   <section class="home-films catalogue" id="films" aria-labelledby="home-films-title">
     <header class="home-films-heading">
-      <h2 id="home-films-title">Films</h2>
+      <h2 id="home-films-title">FILMS</h2>
     </header>
     {sortedFilms.length ? (
       <div class="film-grid">

@@ -1,5 +1,5 @@
 ---
-title: La Virgen del Samiria
+title: LA VIRGEN DEL SAMIRIA
 director: Rodolfo Arrascue
 format: Largometraje de ficción
 year: 2027
@@ -16,7 +16,7 @@ producers:
   - Casa Luz Films (PE)
 coProducers:
   - Mar.Franco Producciones (CO)
-trailerUrl: https://player.vimeo.com/video/505505628?h=b23f82093c
+leadImage: /images/films/la-virgen-del-samiria.webp
 festivals:
   - Proyecto ganador del apoyo nacional de cine DAFO, categoría Desarrollo 2021
   - SAPCINE 2025 — X Salón de Productores y Proyectos Cinematográficos
@@ -31,5 +31,5 @@ stills:
   - /images/LA%20VIRGEN%20DEL%20SAMIRIA/IMAGEN%20LVS.png
   - /images/LA%20VIRGEN%20DEL%20SAMIRIA/RIOS%20LVS.png
   - /images/LA%20VIRGEN%20DEL%20SAMIRIA/Captura%20de%20pantalla%202026-08-30%20a%20las%207.02.34%E2%80%AFp.png
-  - /images/LA%20VIRGEN%20DEL%20SAMIRIA/Captura%20de%20pantalla%202026-08-30%20a%20las%207.02.51%E2%80%AFp.png
+  - /images/films/la-virgen-del-samiria.webp
 ---

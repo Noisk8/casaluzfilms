@@ -122,9 +122,9 @@ const currentYear = new Date().getFullYear();
       <div class="menu-links">
         <a href="/about/">Acerca de</a>
         <a href="/films/">Películas</a>
-        <a href="/team/">Equipo</a>
+        <a href="/team/">EQUIPO</a>
         <a href="/fundacion/">Fundación</a>
-        <a href="/contact/">Contacto</a>
+        <a href="/contact/">CONTACTO</a>
       </div>
     </nav>
     <main id="main">
@@ -343,10 +343,10 @@ const currentYear = new Date().getFullYear();
         if (!introDialog?.open || introDialog.classList.contains('is-leaving')) return;
         try { sessionStorage.setItem(introKey, '1'); } catch { /* Continue without storage. */ }
         introDialog.classList.add('is-leaving');
+        document.documentElement.classList.add('intro-seen');
         const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900;
         window.setTimeout(() => {
           introDialog.close();
-          document.documentElement.classList.add('intro-seen');
           introDialog.classList.remove('is-leaving');
           document.querySelector<HTMLElement>('.wordmark')?.focus();
           startReveals();

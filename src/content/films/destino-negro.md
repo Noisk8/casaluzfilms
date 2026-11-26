@@ -1,12 +1,24 @@
 ---
-title: Destino negro
-format: Largometraje documental
-duration: 90
+title: DESTINO NEGRO
+format: Cine Digital DCP
+duration: 86
 year: 2016
 order: 6
-poster: /images/films/placeholder-3.svg
+poster: /images/afiches/destino-negro.jpg
 banner: /images/banners/6%20destino%20negro%20sin%20titulos.jpg
 featured: false
+synopsis: El rockumental narra la historia de la emblemática banda peruana de rockabilly y punkabilly Vaselina.
+director: Humberto Campodónico Smet
+productionCompany: Casa Luz EIRL
+producers:
+  - Pierina Ravizza
+cast:
+  - Javier Vicente “Perico”
+  - Freddy Oswaldo Díaz
+  - César Muñoz
+  - Pedro Dammert
+festivals:
+  - Fondo Nacional de Cine Documental Ministerio de Cultura del Perú 2013
 stills:
   - /images/DESTINO%20NEGRO/DESTINO%20NEGRO%20Documentary.00_00_30_19.Imagen%20fija004.jpg
   - /images/DESTINO%20NEGRO/DESTINO%20NEGRO%20Documentary.00_02_00_09.Imagen%20fija003.jpg

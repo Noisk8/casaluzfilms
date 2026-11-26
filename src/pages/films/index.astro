@@ -6,9 +6,9 @@ const films = await getCollection('films');
 const sortedFilms = [...films].sort((a, b) => a.data.order - b.data.order || (b.data.year ?? 0) - (a.data.year ?? 0));
 ---
 
-<SiteLayout title="Films" description="Películas producidas por Casa Luz Films.">
+<SiteLayout title="FILMS" description="Películas producidas por Casa Luz Films.">
   <section class="page-heading">
-    <h1>Films</h1>
+    <h1>FILMS</h1>
   </section>
   <section class="catalogue" aria-label="Filmografía">
     {sortedFilms.length ? (

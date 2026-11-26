@@ -91,6 +91,10 @@ h6 {
   animation: intro-out 900ms ease-in forwards;
 }
 
+.site-intro.is-leaving::backdrop {
+  background: transparent;
+}
+
 .intro-light {
   position: absolute;
   z-index: 1;
@@ -105,8 +109,14 @@ h6 {
   animation: intro-glow 1.2s ease-out both;
 }
 
-.site-intro.is-leaving .intro-light {
-  animation: intro-flash 900ms ease-in forwards;
+.site-intro.is-leaving::after {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: #fff;
+  content: '';
+  pointer-events: none;
+  animation: intro-flash 900ms ease-out both;
 }
 
 .intro-content {
@@ -206,13 +216,13 @@ h6 {
 .intro-logo-flare {
   position: absolute;
   z-index: 1;
-  top: 36%;
-  left: 50%;
-  width: 12%;
+  top: 40.65%;
+  left: 51.83%;
+  width: 24%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 28px 12px #fff, 0 0 96px 52px rgb(255 224 157 / 88%);
+  box-shadow: 0 0 56px 24px #fff, 0 0 192px 104px rgb(255 237 198 / 95%);
   opacity: 0;
   transform: translate(-50%, -50%) scale(.1);
   pointer-events: none;
@@ -288,9 +298,8 @@ h6 {
 }
 
 @keyframes intro-flash {
-  0% { opacity: .55; transform: scale(1); }
-  55% { opacity: 1; transform: scale(1.8); }
-  100% { opacity: 1; transform: scale(3); }
+  0% { opacity: 0; }
+  20%, 100% { opacity: 1; }
 }
 
 @keyframes lightbox-vanish {
@@ -875,6 +884,13 @@ body.films-catalogue-page .wordmark img {
   background: #eee;
 }
 
+.film-lead-image {
+  display: block;
+  width: min(1120px, 86%);
+  height: auto;
+  margin: 0 auto;
+}
+
 .film-key-art {
   position: relative;
   width: min(1120px, 86%);
@@ -1240,6 +1256,13 @@ body.films-catalogue-page .wordmark img {
 
 .contact-content address p {
   margin: 0 0 12px;
+}
+
+.contact-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 32px;
 }
 
 .contact-socials {
@@ -1676,8 +1699,13 @@ body.films-catalogue-page .wordmark img {
 
   .site-intro[open] .intro-light,
   .site-intro.is-leaving,
+  .site-intro.is-leaving::after,
   .site-intro.is-leaving .intro-content {
     animation: none;
+  }
+
+  .site-intro.is-leaving::after {
+    opacity: 0;
   }
 
   .site-intro[open] .intro-logo img,
