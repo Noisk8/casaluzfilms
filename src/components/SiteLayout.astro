@@ -339,18 +339,16 @@ const currentYear = new Date().getFullYear();
         await new Promise((resolve) => window.setTimeout(resolve, 1100));
       }
 
-      function enterSite() {
+      async function enterSite() {
         if (!introDialog?.open || introDialog.classList.contains('is-leaving')) return;
         try { sessionStorage.setItem(introKey, '1'); } catch { /* Continue without storage. */ }
         introDialog.classList.add('is-leaving');
         document.documentElement.classList.add('intro-seen');
-        const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900;
-        window.setTimeout(() => {
-          introDialog.close();
-          introDialog.classList.remove('is-leaving');
-          document.querySelector<HTMLElement>('.wordmark')?.focus();
-          startReveals();
-        }, duration);
+        await Promise.allSettled(introDialog.getAnimations().map((animation) => animation.finished));
+        introDialog.close();
+        introDialog.classList.remove('is-leaving');
+        document.querySelector<HTMLElement>('.wordmark')?.focus();
+        startReveals();
       }
 
       enterButton?.addEventListener('click', enterSite);

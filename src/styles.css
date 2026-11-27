@@ -88,7 +88,8 @@ h6 {
 }
 
 .site-intro.is-leaving {
-  animation: intro-out 900ms ease-in forwards;
+  --intro-exit-duration: 4000ms;
+  animation: intro-out var(--intro-exit-duration) ease-in forwards;
 }
 
 .site-intro.is-leaving::backdrop {
@@ -116,7 +117,7 @@ h6 {
   background: #fff;
   content: '';
   pointer-events: none;
-  animation: intro-flash 900ms ease-out both;
+  animation: intro-flash var(--intro-exit-duration) ease-out both;
 }
 
 .intro-content {
@@ -138,17 +139,12 @@ h6 {
   pointer-events: none;
 }
 
-.site-intro.is-leaving .intro-content {
-  animation: lightbox-vanish 900ms ease-in forwards;
-}
-
 .intro-logo,
 .intro-enter {
   position: relative;
   z-index: 3;
 }
 
-.site-intro.is-leaving .intro-logo,
 .site-intro.is-leaving .intro-enter {
   opacity: 0;
   transition: opacity 180ms ease;
@@ -236,6 +232,10 @@ h6 {
   animation: intro-logo-flash 2100ms 2350ms ease-out both;
 }
 
+.site-intro[open].is-leaving .intro-logo .intro-logo-flare {
+  animation: intro-logo-bloom var(--intro-exit-duration) ease-in both;
+}
+
 .intro-enter {
   margin-top: calc(min(70vw, 360px) * -0.2);
   min-width: 112px;
@@ -298,17 +298,20 @@ h6 {
 }
 
 @keyframes intro-flash {
-  0% { opacity: 0; }
-  20%, 100% { opacity: 1; }
+  0%, 57% { opacity: 0; }
+  68%, 100% { opacity: 1; }
 }
 
-@keyframes lightbox-vanish {
-  0%, 35% { opacity: 1; }
-  65%, 100% { opacity: 0; }
+@keyframes intro-logo-bloom {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.1); }
+  16% { opacity: .9; transform: translate(-50%, -50%) scale(.75); }
+  30% { opacity: 1; transform: translate(-50%, -50%) scale(1.65); }
+  47% { transform: translate(-50%, -50%) scale(5); }
+  68%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(32); }
 }
 
 @keyframes intro-out {
-  0%, 60% { opacity: 1; }
+  0%, 70% { opacity: 1; }
   100% { opacity: 0; }
 }
 
@@ -1699,8 +1702,7 @@ body.films-catalogue-page .wordmark img {
 
   .site-intro[open] .intro-light,
   .site-intro.is-leaving,
-  .site-intro.is-leaving::after,
-  .site-intro.is-leaving .intro-content {
+  .site-intro.is-leaving::after {
     animation: none;
   }
 
@@ -1709,7 +1711,8 @@ body.films-catalogue-page .wordmark img {
   }
 
   .site-intro[open] .intro-logo img,
-  .site-intro[open] .intro-logo-flare {
+  .site-intro[open] .intro-logo-flare,
+  .site-intro[open].is-leaving .intro-logo .intro-logo-flare {
     animation: none;
   }
 
