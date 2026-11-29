@@ -89,6 +89,7 @@ const currentYear = new Date().getFullYear();
       >
         <source src="/video/video_de_fondo%20intro.mp4" type="video/mp4" />
       </video>
+      <audio id="intro-audio" src="/Reel%20CASALUZFILMS.mp3" preload="auto"></audio>
       <div class="intro-light" aria-hidden="true"></div>
       <div class="intro-content">
         <h2 id="site-intro-title" class="intro-title">Casa Luz Films</h2>
@@ -146,14 +147,37 @@ const currentYear = new Date().getFullYear();
       const introDialog = document.querySelector<HTMLDialogElement>('[data-site-intro]');
       const enterButton = document.querySelector<HTMLButtonElement>('[data-intro-enter]');
       const introLogo = document.querySelector<HTMLElement>('.intro-logo');
+      const introAudio = document.getElementById('intro-audio') as HTMLAudioElement | null;
       const introKey = 'casaluz-intro-seen-v11';
       let introSeen = false;
       try { introSeen = sessionStorage.getItem(introKey) === '1'; } catch { /* Storage may be unavailable. */ }
 
       if (introSeen) document.documentElement.classList.add('intro-seen');
 
+      const audioRetry = new AbortController();
       if (introDialog && !introSeen) {
         introDialog.showModal();
+
+        // Reproduce el sonido de bienvenida al abrir la intro.
+        // Los navegadores pueden bloquear el autoplay; si falla, se reproduce
+        // en la primera interacción del usuario (clic o tecla).
+        function playIntroAudio() {
+          if (!introAudio) return;
+          introAudio.currentTime = 0;
+          introAudio.volume = 1;
+          introAudio.play().catch(() => {
+            if (audioRetry.signal.aborted) return;
+            const tryOnce = (event: Event) => {
+              if (event.target === enterButton || (event instanceof KeyboardEvent && event.key === 'Escape')) return;
+              audioRetry.abort();
+              introAudio.play().catch(() => {});
+            };
+            document.addEventListener('click', tryOnce, { signal: audioRetry.signal });
+            document.addEventListener('keydown', tryOnce, { signal: audioRetry.signal });
+          });
+        }
+        playIntroAudio();
+
         const finishIntro = () => {
           enterButton?.removeAttribute('disabled');
           introDialog.classList.add('is-ready');
@@ -344,7 +368,24 @@ const currentYear = new Date().getFullYear();
         try { sessionStorage.setItem(introKey, '1'); } catch { /* Continue without storage. */ }
         introDialog.classList.add('is-leaving');
         document.documentElement.classList.add('intro-seen');
-        await Promise.allSettled(introDialog.getAnimations().map((animation) => animation.finished));
+
+        audioRetry.abort();
+        const exitAnimation = introDialog.getAnimations().find(
+          (animation) => animation instanceof CSSAnimation && animation.animationName === 'intro-out'
+        );
+        if (exitAnimation) {
+          const startVolume = introAudio?.volume ?? 1;
+          let frame = 0;
+          const fadeAudio = () => {
+            const progress = exitAnimation.effect?.getComputedTiming().progress ?? 0;
+            if (introAudio) introAudio.volume = startVolume * (1 - progress);
+            frame = requestAnimationFrame(fadeAudio);
+          };
+          if (introAudio && !introAudio.paused) fadeAudio();
+          await exitAnimation.finished.catch(() => {});
+          cancelAnimationFrame(frame);
+        }
+        introAudio?.pause();
         introDialog.close();
         introDialog.classList.remove('is-leaving');
         document.querySelector<HTMLElement>('.wordmark')?.focus();
